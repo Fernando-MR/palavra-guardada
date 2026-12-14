@@ -1,0 +1,21 @@
+# Mantém o projeto grátis do Supabase acordado durante o beta.
+# O plano grátis pausa o banco depois de cerca de 7 dias sem uso; esta tarefa faz
+# uma consulta leve a cada 3 dias. Usa só a chave PÚBLICA (a mesma do site).
+name: Manter Supabase acordado
+
+on:
+  schedule:
+    - cron: "17 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta leve ao banco
+        run: |
+          curl --fail --silent --show-error -X POST \
+            "https://efntgovdsqqxhomhckxr.supabase.co/rest/v1/rpc/keepalive" \
+            -H "apikey: sb_publishable_QEfWRRxOWqO-aZQMt4wiMw_7JL0RsDF" \
+            -H "Content-Type: application/json" \
+            -d '{}'
