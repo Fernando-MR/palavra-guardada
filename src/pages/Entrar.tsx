@@ -22,7 +22,7 @@ export default function Entrar() {
     setSending(true);
     const { error: err } = await supabase.auth.signInWithOtp({
       email: email.trim().toLowerCase(),
-      options: { emailRedirectTo: `${window.location.origin}/painel` },
+      options: { emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}painel` },
     });
     setSending(false);
     if (err) {
