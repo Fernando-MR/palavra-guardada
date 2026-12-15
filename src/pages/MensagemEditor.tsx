@@ -4,6 +4,7 @@ import { Alert, Button, Checkbox, Field, Input, Modal, Spinner, Textarea } from 
 import { RichEditor } from "@/components/RichEditor";
 import { PersonForm } from "@/components/PersonForm";
 import { supabase, type Message, type Recipient } from "@/lib/supabase";
+import { recipientLabel } from "@/lib/recipient";
 import { MAX_CHARS, MAX_MESSAGES, MAX_TESTAMENT, MAX_TITLE, sanitizeMessageHtml } from "@/lib/validation";
 
 const LIMIT_TEXT = "Você atingiu o limite de 3 mensagens do beta.";
@@ -33,7 +34,7 @@ export default function MensagemEditor() {
 
   useEffect(() => {
     (async () => {
-      const r = await supabase.from("recipients").select("id, full_name, email, phone").order("created_at");
+      const r = await supabase.from("recipients").select("id, full_name, email, phone, care_of_name").order("created_at");
       setRecipients((r.data as Recipient[]) ?? []);
       if (isNew) {
         const { count } = await supabase.from("messages").select("id", { count: "exact", head: true });
@@ -183,7 +184,7 @@ export default function MensagemEditor() {
               <option value="">Escolha quem vai receber</option>
               {recipients.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.full_name} ({r.email})
+                  {r.care_of_name ? recipientLabel(r) : `${r.full_name} (${r.email})`}
                 </option>
               ))}
             </select>
@@ -254,13 +255,14 @@ export default function MensagemEditor() {
       <Modal open={addOpen} title="Adicionar destinatário" onClose={() => setAddOpen(false)}>
         <PersonForm
           idPrefix="recipient"
+          allowCareOf
           submitLabel="Adicionar"
           onCancel={() => setAddOpen(false)}
           onSubmit={async (data) => {
             const { data: created, error } = await supabase
               .from("recipients")
               .insert(data)
-              .select("id, full_name, email, phone")
+              .select("id, full_name, email, phone, care_of_name")
               .single();
             if (error || !created) return "Não conseguimos salvar agora. Tente de novo.";
             setRecipients((list) => [...list, created as Recipient]);

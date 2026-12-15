@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ButtonLink, Card, Spinner } from "@/components/ui";
 import { CvvNote } from "@/components/Layout";
 import { supabase, type Guardian, type Message, type Recipient } from "@/lib/supabase";
+import { recipientLabel } from "@/lib/recipient";
 import { MAX_MESSAGES } from "@/lib/validation";
 
 type Row = Pick<Message, "id" | "title" | "recipient_id" | "updated_at">;
@@ -17,7 +18,7 @@ export default function Painel() {
     (async () => {
       const [m, r, g] = await Promise.all([
         supabase.from("messages").select("id, title, recipient_id, updated_at").order("updated_at", { ascending: false }),
-        supabase.from("recipients").select("id, full_name, email, phone"),
+        supabase.from("recipients").select("id, full_name, email, phone, care_of_name"),
         supabase.from("guardians").select("id, full_name, email, phone").maybeSingle(),
       ]);
       if (m.error || r.error || g.error) {
@@ -50,7 +51,7 @@ export default function Painel() {
                 <Link to={`/mensagem/${m.id}`} className="block rounded-2xl border border-borda bg-white/70 p-5 hover:border-terracota">
                   <p className="font-display text-xl font-semibold">{m.title}</p>
                   <p className="text-sm text-ameixa/75">
-                    Para {recipients[m.recipient_id]?.full_name ?? "—"} · última edição{" "}
+                    Para {recipients[m.recipient_id] ? recipientLabel(recipients[m.recipient_id]) : "—"} · última edição{" "}
                     {new Date(m.updated_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                   </p>
                 </Link>

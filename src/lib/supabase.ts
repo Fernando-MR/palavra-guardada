@@ -23,8 +23,9 @@ export type Profile = {
   terms_accepted_at: string | null;
 };
 
-export type Recipient = { id: string; full_name: string; email: string; phone: string };
-export type Guardian = Recipient;
+export type Person = { id: string; full_name: string; email: string; phone: string };
+export type Recipient = Person & { care_of_name: string | null };
+export type Guardian = Person;
 
 export type Message = {
   id: string;
