@@ -38,7 +38,7 @@ insert into public.config (key, value) values
   ('max_contact_attempts', '3'),
   ('client_token_valid_minutes', '86400'),       -- 60 dias
   ('guardian_token_valid_minutes', '43200'),     -- 30 dias
-  ('site_url', 'https://fernando-mr.github.io/palavra-guardada'),
+  ('site_url', 'https://palavraguardada.app.br'),
   ('email_from', 'Palavra Guardada <contato@beta.palavraguardada.app.br>'),
   ('reply_to_email', ''),
   ('cron_secret', encode(extensions.gen_random_bytes(32), 'hex'))

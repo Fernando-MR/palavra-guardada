@@ -12,14 +12,14 @@ vi.mock("@/lib/supabase", () => ({ supabase: { rpc: (...a: unknown[]) => rpc(...
 import Acao from "@/pages/Acao";
 import Entrega from "@/pages/Entrega";
 
-const cfg = { site_url: "https://fernando-mr.github.io/palavra-guardada", email_from: "x", reply_to: "ajuda@exemplo.com" };
+const cfg = { site_url: "https://palavraguardada.app.br", email_from: "x", reply_to: "ajuda@exemplo.com" };
 
 describe("e-mails do fluxo", () => {
   it("o Guardião recebe os três botões com o token", () => {
     const m = renderMail("guardian_verification", { nome: "Maria Souza", guardiao: "João", token: "abc" }, cfg);
     expect(m.subject).toBe("Confirmando como Maria Souza está");
     expect(m.html).toContain("/acao?t=abc&amp;r=deceased");
-    expect(m.text).toContain("Não sei: https://fernando-mr.github.io/palavra-guardada/acao?t=abc&r=unknown");
+    expect(m.text).toContain("Não sei: https://palavraguardada.app.br/acao?t=abc&r=unknown");
   });
   it("escapa nomes com HTML", () => {
     const m = renderMail("guardian_done", { nome: "<b>Eva</b>" }, cfg);
@@ -77,6 +77,6 @@ describe("entrega aos cuidados de outra pessoa", () => {
     expect(out.subject).toBe("João deixou uma mensagem para Ana");
     expect(out.html).toContain("Olá, Maria.");
     expect(out.html).toContain("A mensagem é para Ana.");
-    expect(out.html).toContain("https://fernando-mr.github.io/palavra-guardada/entrega?t=tok123");
+    expect(out.html).toContain("https://palavraguardada.app.br/entrega?t=tok123");
   });
 });
