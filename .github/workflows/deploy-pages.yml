@@ -27,7 +27,8 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          BASE_PATH: /palavra-guardada/
+          # Site na raiz do domínio próprio (palavraguardada.app.br).
+          BASE_PATH: /
       - name: Fallback para rotas do app
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
