@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center no-underline" aria-label="Palavra Guardada, página inicial">
-      <img src="/logo.png" alt="Palavra Guardada" width={160} height={56} className="h-14 w-auto" />
+      <img src="/logo.png" alt="Palavra Guardada" width={160} height={56} className="h-16 w-auto sm:h-20" />
     </Link>
   );
 }
