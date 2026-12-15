@@ -1,9 +1,6 @@
-import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Button, Card, Checkbox, Field, Input } from "@/components/ui";
+import { Alert, Card } from "@/components/ui";
 import { Footer, Logo } from "@/components/Layout";
-import { supabase } from "@/lib/supabase";
-import { isValidEmail } from "@/lib/validation";
 
 const steps = [
   { title: "Escreva suas palavras guardadas", text: "Até 3 mensagens, você escolhe quem recebe." },
@@ -50,76 +47,6 @@ function EnvelopeIllustration() {
   );
 }
 
-function InviteForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [site, setSite] = useState(""); // armadilha anti-spam
-  const [error, setError] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    if (site) {
-      setDone(true); // robô: finge sucesso e não grava nada
-      return;
-    }
-    if (!name.trim()) return setError("Informe seu nome.");
-    if (!isValidEmail(email)) return setError("Informe um e-mail válido.");
-    if (!consent) return setError("Marque a caixa para podermos falar com você sobre o beta.");
-    setSending(true);
-    const { error: err } = await supabase
-      .from("beta_requests")
-      .insert({ name: name.trim(), email: email.trim().toLowerCase(), consent: true });
-    setSending(false);
-    if (err) return setError("Não conseguimos enviar agora. Tente de novo em alguns minutos.");
-    setDone(true);
-  }
-
-  if (done) {
-    return (
-      <Alert tone="info" title="Pedido recebido">
-        Recebemos seu pedido. Entraremos em contato por e-mail.
-      </Alert>
-    );
-  }
-
-  return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <Field label="Nome" htmlFor="invite-name">
-        <Input id="invite-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />
-      </Field>
-      <Field label="E-mail" htmlFor="invite-email">
-        <Input
-          id="invite-email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          maxLength={254}
-        />
-      </Field>
-      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="invite-site">Site</label>
-        <input id="invite-site" tabIndex={-1} autoComplete="off" value={site} onChange={(e) => setSite(e.target.value)} />
-      </div>
-      <Checkbox id="invite-consent" checked={consent} onChange={setConsent}>
-        Concordo em receber contato sobre o beta
-      </Checkbox>
-      {error && (
-        <p role="alert" className="font-semibold text-terracota-escuro">
-          {error}
-        </p>
-      )}
-      <Button type="submit" disabled={sending}>
-        {sending ? "Enviando..." : "Pedir convite"}
-      </Button>
-    </form>
-  );
-}
-
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -136,14 +63,14 @@ export default function Home() {
             <h1 className="text-4xl font-semibold sm:text-5xl">Entregamos sua mensagem por você.</h1>
             <p className="text-lg">Mensagens e instruções para quem fica, entregues depois da sua partida.</p>
             <div>
-              <a
-                href="#convite"
-                className="inline-flex min-h-11 items-center rounded-xl bg-terracota px-6 py-3 font-semibold text-white hover:bg-terracota-escuro"
+              <Link
+                to="/entrar"
+                className="inline-flex min-h-11 items-center rounded-xl bg-terracota px-6 py-3 font-semibold text-white no-underline hover:bg-terracota-escuro"
               >
-                Pedir convite para o beta
-              </a>
+                Guardar uma mensagem
+              </Link>
             </div>
-            <p className="text-sm text-ameixa/70">Versão de teste gratuita, por convite.</p>
+            <p className="text-sm text-ameixa/70">Versão de teste gratuita.</p>
           </div>
           <EnvelopeIllustration />
         </section>
@@ -196,13 +123,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="convite" className="mx-auto max-w-[520px] scroll-mt-8 px-5 pb-10">
-          <Card>
-            <h2 className="mb-2 text-3xl font-semibold">Pedir convite</h2>
-            <p className="mb-6 text-ameixa/80">Versão de teste gratuita, por convite.</p>
-            <InviteForm />
-          </Card>
-        </section>
       </main>
       <Footer />
     </div>

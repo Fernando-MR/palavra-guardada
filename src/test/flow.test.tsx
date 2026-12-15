@@ -31,6 +31,18 @@ describe("e-mails do fluxo", () => {
     expect(m.text).toContain("/entrega?t=tok");
     expect(m.text).not.toMatch(/código/i);
   });
+  it("os e-mails trazem a logo do site", () => {
+    const m = renderMail("checkin", { nome: "Maria", token: "tok" }, cfg);
+    expect(m.html).toContain(`${cfg.site_url}/logo-email.png`);
+  });
+  it("entrega e aviso final convidam a guardar uma mensagem; a verificação não", () => {
+    for (const t of ["delivery", "guardian_done"]) {
+      const m = renderMail(t, { nome: "Maria", destinatario: "Ana", token: "tok" }, cfg);
+      expect(m.text).toContain("Guardar uma mensagem");
+    }
+    const v = renderMail("guardian_verification", { nome: "Maria", guardiao: "Eva", token: "tok" }, cfg);
+    expect(v.text).not.toContain("Guardar uma mensagem");
+  });
   it("o aviso final ao Guardião não traz o nome do destinatário", () => {
     const m = renderMail("guardian_done", { nome: "Maria", destinatario: "Ana" }, cfg);
     expect(m.text).not.toContain("Ana");
