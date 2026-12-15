@@ -183,7 +183,7 @@ begin
 
   update public.cases set status = 'delivering' where id = c.id;
 
-  for m in select ms.id, r.id as recipient_id, r.full_name as name, r.email
+  for m in select ms.id, r.id as recipient_id, r.full_name as name, r.email, r.care_of_name
              from public.messages ms join public.recipients r on r.id = ms.recipient_id
             where ms.owner_id = c.owner_id
   loop
@@ -192,7 +192,7 @@ begin
     insert into public.deliveries (message_id, recipient_id, token_hash, sent_at, expires_at)
     values (m.id, m.recipient_id, public._hash(v_tok), now(), v_exp);
     perform public._enqueue(m.email, 'delivery',
-      jsonb_build_object('nome', v_nome, 'destinatario', m.name, 'token', v_tok),
+      jsonb_build_object('nome', v_nome, 'destinatario', m.name, 'aos_cuidados_de', m.care_of_name, 'token', v_tok),
       'delivery:' || m.id);
   end loop;
 
@@ -389,7 +389,7 @@ end $$;
 -- Página de entrega: devolve a mensagem ao destinatário que tem o link.
 create or replace function public.open_delivery(p_token text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare d record; m record; v_nome text; v_dest text;
+declare d record; m record; v_nome text; v_dest text; v_care text;
 begin
   if p_token is null or char_length(p_token) < 20 or char_length(p_token) > 100 then return null; end if;
   select * into d from public.deliveries where token_hash = public._hash(p_token) for update;
@@ -397,11 +397,11 @@ begin
   select title, content_html, owner_id into m from public.messages where id = d.message_id;
   if m.owner_id is null then return null; end if;
   select full_name into v_nome from public.profiles where id = m.owner_id;
-  select full_name into v_dest from public.recipients where id = d.recipient_id;
+  select full_name, care_of_name into v_dest, v_care from public.recipients where id = d.recipient_id;
   update public.deliveries
      set access_count = access_count + 1, first_opened_at = coalesce(first_opened_at, now())
    where id = d.id;
-  return jsonb_build_object('nome', v_nome, 'destinatario', v_dest, 'title', m.title,
+  return jsonb_build_object('nome', v_nome, 'destinatario', v_dest, 'aos_cuidados_de', v_care, 'title', m.title,
                             'content_html', m.content_html, 'expires_at', d.expires_at);
 end $$;
 

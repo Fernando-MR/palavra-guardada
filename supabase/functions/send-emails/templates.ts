@@ -121,7 +121,21 @@ export function render(template: string, payload: Record<string, unknown>, cfg: 
           { p: "Isso cancela o processo na hora." },
         ]),
       };
-    case "delivery":
+    case "delivery": {
+      const careOf = payload.aos_cuidados_de ? String(payload.aos_cuidados_de) : "";
+      if (careOf) {
+        const dest = String(payload.destinatario ?? "");
+        return {
+          subject: `${String(payload.nome ?? "")} deixou uma mensagem para ${dest}`,
+          ...layout([
+            { p: `Olá, ${escapeHtml(careOf)}. ${nome} guardou palavras para ${escapeHtml(dest)} na Palavra Guardada e pediu que elas chegassem por você, que vai recebê-las aos seus cuidados. Sentimos muito pelo momento.` },
+            { p: `A mensagem é para ${escapeHtml(dest)}. Você pode abri-la e decidir a melhor hora e forma de entregar.` },
+            { button: "Abrir mensagem", href: `${site}/entrega?t=${token}` },
+            { p: "Este link é pessoal, por segurança não o encaminhe. A mensagem fica disponível por 90 dias, e você pode baixá-la." },
+            { p: "Se precisar conversar com alguém, o CVV atende 24 h pelo 188." },
+          ]),
+        };
+      }
       return {
         subject: `${String(payload.nome ?? "")} deixou uma mensagem para você`,
         ...layout([
@@ -131,6 +145,7 @@ export function render(template: string, payload: Record<string, unknown>, cfg: 
           { p: "Se precisar conversar com alguém, o CVV atende 24 h pelo 188." },
         ]),
       };
+    }
     case "guardian_done":
       return {
         subject: "Mensagem entregue",

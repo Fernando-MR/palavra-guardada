@@ -9,6 +9,7 @@ import { Alert, Button, Card, Spinner } from "@/components/ui";
 type Delivery = {
   nome: string | null;
   destinatario: string | null;
+  aos_cuidados_de?: string | null;
   title: string;
   content_html: string;
   expires_at: string;
@@ -36,7 +37,7 @@ export default function Entrega() {
   }, [token]);
 
   function download(d: Delivery, html: string) {
-    const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escape(d.title)}</title></head><body style="font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#4a2f3a"><p>Mensagem de ${escape(d.nome ?? "")} para ${escape(d.destinatario ?? "")}</p><h1>${escape(d.title)}</h1>${html}</body></html>`;
+    const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escape(d.title)}</title></head><body style="font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#4a2f3a"><p>Mensagem de ${escape(d.nome ?? "")} para ${escape(d.destinatario ?? "")}${d.aos_cuidados_de ? `, aos cuidados de ${escape(d.aos_cuidados_de)}` : ""}</p><h1>${escape(d.title)}</h1>${html}</body></html>`;
     const url = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
     const a = document.createElement("a");
     a.href = url;
@@ -55,7 +56,8 @@ export default function Entrega() {
     body = (
       <>
         <p className="mb-2 text-ameixa/80">
-          {data.nome} guardou estas palavras para {data.destinatario}.
+          {data.nome} guardou estas palavras para {data.destinatario}
+          {data.aos_cuidados_de ? `, entregues aos cuidados de ${data.aos_cuidados_de}` : ""}.
         </p>
         <h1 className="mb-6 text-3xl font-semibold">{data.title}</h1>
         <div className="editor-content mb-8" dangerouslySetInnerHTML={{ __html: html }} />

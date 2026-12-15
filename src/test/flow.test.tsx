@@ -70,3 +70,13 @@ describe("página de entrega", () => {
     expect(screen.getByRole("button", { name: "Baixar mensagem" })).toBeTruthy();
   });
 });
+
+describe("entrega aos cuidados de outra pessoa", () => {
+  it("o e-mail fala com quem recebe e diz para quem é a mensagem", () => {
+    const out = renderMail("delivery", { nome: "João", destinatario: "Ana", aos_cuidados_de: "Maria", token: "tok123" }, cfg);
+    expect(out.subject).toBe("João deixou uma mensagem para Ana");
+    expect(out.html).toContain("Olá, Maria.");
+    expect(out.html).toContain("A mensagem é para Ana.");
+    expect(out.html).toContain("https://fernando-mr.github.io/palavra-guardada/entrega?t=tok123");
+  });
+});
