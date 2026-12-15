@@ -34,16 +34,20 @@ const faq = [
   },
 ];
 
-function EnvelopeIllustration() {
+function HeroLogo() {
   return (
-    <svg viewBox="0 0 240 180" className="mx-auto w-full max-w-xs" aria-hidden>
-      <rect x="40" y="50" width="160" height="100" rx="10" fill="#FFF7EE" stroke="#4A2F3A" strokeWidth="1.5" />
-      <path d="M40 58l80 56 80-56" fill="none" stroke="#4A2F3A" strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx="120" cy="118" r="12" fill="#F4B59A" stroke="#4A2F3A" strokeWidth="1.5" />
-      <path d="M114 118c2-6 10-6 12 0-2 5-6 7-6 7s-4-2-6-7z" fill="#D98A8A" />
-      <path d="M182 40c10-16 26-14 30-4-10 2-18 8-24 18" fill="#A9C2A4" stroke="#4A2F3A" strokeWidth="1.5" />
-      <path d="M30 150c20-20 40-24 60-20" fill="none" stroke="#A9C2A4" strokeWidth="1.5" />
-    </svg>
+    <div className="flex justify-center md:justify-end">
+      <div className="relative flex aspect-square w-full max-w-[280px] items-center justify-center rounded-full bg-pessego/25 sm:max-w-[360px] md:max-w-[420px]">
+        <img
+          src="/logo-simbolo.png"
+          alt=""
+          aria-hidden
+          width={504}
+          height={469}
+          className="w-[72%] drop-shadow-sm"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -72,7 +76,7 @@ export default function Home() {
             </div>
             <p className="text-sm text-ameixa/70">Versão de teste gratuita.</p>
           </div>
-          <EnvelopeIllustration />
+          <HeroLogo />
         </section>
 
         <section className="bg-pessego/20 py-14">
