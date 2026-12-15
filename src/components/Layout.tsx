@@ -5,8 +5,9 @@ import { supabase } from "@/lib/supabase";
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold text-ameixa no-underline">
-      <svg viewBox="0 0 64 64" aria-hidden className="size-8">
+    <Link to="/" className="flex items-center gap-2.5 font-display text-2xl font-semibold text-ameixa no-underline">
+      <svg viewBox="0 0 64 64" aria-hidden className="size-10 shrink-0">
+        <rect width="64" height="64" rx="16" fill="#FFF7EE" />
         <path d="M14 22h36v24H14z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
         <path d="M14 22l18 14 18-14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
         <circle cx="32" cy="40" r="5" fill="#B5573F" />

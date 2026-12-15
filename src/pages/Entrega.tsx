@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { sanitizeMessageHtml } from "@/lib/validation";
 import { PublicShell } from "@/components/PublicShell";
@@ -77,6 +77,16 @@ export default function Entrega() {
           <CvvNote />
         </div>
       </Card>
+      {data && (
+        <Card className="mt-6">
+          <p className="mb-3">
+            Se um dia você também quiser deixar palavras para quem ama, pode guardar uma mensagem na Palavra Guardada.
+          </p>
+          <Link to="/" className="font-semibold text-terracota">
+            Guardar uma mensagem
+          </Link>
+        </Card>
+      )}
     </PublicShell>
   );
 }

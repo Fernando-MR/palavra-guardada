@@ -32,11 +32,12 @@ import Home from "@/pages/Home";
 import Painel from "@/pages/Painel";
 
 describe("página inicial", () => {
-  it("mostra título, passos e formulário de convite", () => {
+  it("mostra título, passos e botão para guardar uma mensagem, sem convite", () => {
     render(<MemoryRouter><Home /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Entregamos sua mensagem por você.");
     expect(screen.getByText("Até 3 mensagens, você escolhe quem recebe.")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Pedir convite" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Guardar uma mensagem" }).getAttribute("href")).toBe("/entrar");
+    expect(screen.queryByText(/convite/i)).toBeNull();
     expect(screen.getByText(/CVV/)).toBeTruthy();
   });
 });
