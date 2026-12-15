@@ -11,6 +11,8 @@ import Painel from "@/pages/Painel";
 import GuardiaoPage from "@/pages/Guardiao";
 import Configuracoes from "@/pages/Configuracoes";
 import { ComingSoon, NotFound } from "@/pages/Legal";
+import Acao from "@/pages/Acao";
+import Entrega from "@/pages/Entrega";
 
 // O editor é pesado; só carrega quando alguém abre uma mensagem.
 const loadEditor = async () => ({ Component: (await import("@/pages/MensagemEditor")).default });
@@ -25,6 +27,8 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/entrar", element: <Entrar /> },
+      { path: "/acao", element: <Acao /> },
+      { path: "/entrega", element: <Entrega /> },
       { path: "/termos", element: <ComingSoon title="Termos de Uso" /> },
       { path: "/privacidade", element: <ComingSoon title="Política de Privacidade" /> },
       {
