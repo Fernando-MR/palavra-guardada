@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router-dom";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
+import { EmailSuggestion } from "@/components/EmailSuggestion";
 import { Footer, Logo } from "@/components/Layout";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
-import { isValidEmail } from "@/lib/validation";
+import { isValidEmail, suggestEmailFix } from "@/lib/validation";
 
 export default function Entrar() {
   const { session } = useAuth();
@@ -12,6 +13,11 @@ export default function Entrar() {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [keptEmail, setKeptEmail] = useState<string | null>(null);
+
+  const suggestion =
+    isValidEmail(email) && keptEmail !== email.trim().toLowerCase() ? suggestEmailFix(email) : null;
 
   if (session) return <Navigate to="/painel" replace />;
 
@@ -19,6 +25,8 @@ export default function Entrar() {
     e.preventDefault();
     setError(null);
     if (!isValidEmail(email)) return setError("Informe um e-mail válido.");
+    setEmailTouched(true);
+    if (suggestion) return; // espera a pessoa responder ao aviso de erro comum
     setSending(true);
     const { error: err } = await supabase.auth.signInWithOtp({
       email: email.trim().toLowerCase(),
@@ -56,7 +64,15 @@ export default function Entrar() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onBlur={() => setEmailTouched(true)}
                 />
+                {emailTouched && suggestion && (
+                  <EmailSuggestion
+                    suggestion={suggestion}
+                    onAccept={() => setEmail(suggestion)}
+                    onKeep={() => setKeptEmail(email.trim().toLowerCase())}
+                  />
+                )}
               </Field>
               <Button type="submit" disabled={sending}>
                 {sending ? "Enviando..." : "Enviar link de acesso"}

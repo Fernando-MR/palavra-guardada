@@ -16,6 +16,7 @@ describe("destinatário aos cuidados de outra pessoa", () => {
     fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Ana" } });
     fireEvent.click(screen.getByLabelText(/não tem e-mail próprio/));
     fireEvent.change(screen.getByLabelText("E-mail de quem vai receber"), { target: { value: "Maria@Exemplo.com" } });
+    fireEvent.change(screen.getByLabelText("Repita o e-mail de quem vai receber"), { target: { value: "maria@exemplo.com" } });
     fireEvent.change(screen.getByLabelText(/Telefone de quem vai receber/), { target: { value: "11912345678" } });
     fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
     expect(await screen.findByText("Informe o nome de quem vai receber.")).toBeTruthy();
@@ -32,6 +33,7 @@ describe("destinatário aos cuidados de outra pessoa", () => {
     expect(screen.queryByLabelText(/não tem e-mail próprio/)).toBeNull();
     fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Maria" } });
     fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: "maria@exemplo.com" } });
+    fireEvent.change(screen.getByLabelText("Repita o e-mail"), { target: { value: "maria@exemplo.com" } });
     fireEvent.change(screen.getByLabelText("Telefone com DDD"), { target: { value: "11912345678" } });
     fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalled());
