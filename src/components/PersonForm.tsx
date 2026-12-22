@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Button, Field, Input } from "./ui";
 import { EmailSuggestion } from "./EmailSuggestion";
-import { formatBrPhone, isValidBrPhone, isValidEmail, sameEmail, suggestEmailFix } from "@/lib/validation";
+import { emailInputProps, formatBrPhone, isValidBrPhone, isValidEmail, sameEmail, suggestEmailFix } from "@/lib/validation";
 
 export type PersonData = { full_name: string; email: string; phone: string; care_of_name?: string | null };
 
@@ -61,6 +61,8 @@ export function PersonForm({
   const suggestion =
     isValidEmail(email) && keptEmail !== email.trim().toLowerCase() ? suggestEmailFix(email) : null;
 
+  const confirmMatches = isValidEmail(email) && sameEmail(email, emailConfirm);
+
   function acceptSuggestion() {
     if (!suggestion) return;
     if (sameEmail(emailConfirm, email)) setEmailConfirm(suggestion);
@@ -96,7 +98,7 @@ export function PersonForm({
       <Field label={careOf ? "E-mail de quem vai receber" : "E-mail"} htmlFor={`${idPrefix}-email`} error={errors.email}>
         <Input
           id={`${idPrefix}-email`}
-          type="email"
+          {...emailInputProps}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() => setEmailTouched(true)}
@@ -114,11 +116,17 @@ export function PersonForm({
         label={careOf ? "Repita o e-mail de quem vai receber" : "Repita o e-mail"}
         htmlFor={`${idPrefix}-email2`}
         error={errors.emailConfirm}
-        hint="Digite de novo, sem copiar e colar. Um e-mail errado faz a mensagem não chegar."
+        hint={
+          confirmMatches ? (
+            <span className="font-semibold text-[#3f6b3a]">✓ Os dois e-mails são iguais.</span>
+          ) : (
+            "Digite de novo, sem copiar e colar. Um e-mail errado faz a mensagem não chegar."
+          )
+        }
       >
         <Input
           id={`${idPrefix}-email2`}
-          type="email"
+          {...emailInputProps}
           autoComplete="off"
           value={emailConfirm}
           onChange={(e) => setEmailConfirm(e.target.value)}

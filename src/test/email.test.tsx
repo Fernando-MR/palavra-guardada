@@ -115,12 +115,12 @@ describe("Entrar: só o aviso de erro comum", () => {
     signInWithOtp.mockClear();
     render(<MemoryRouter><Entrar /></MemoryRouter>);
     expect(screen.queryByLabelText(/Repita/)).toBeNull();
-    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: "fausto@gmail.con" } });
-    fireEvent.click(screen.getByRole("button", { name: "Enviar link de acesso" }));
+    fireEvent.change(screen.getByLabelText("Seu e-mail"), { target: { value: "fausto@gmail.con" } });
+    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(await screen.findByText("fausto@gmail.com")).toBeTruthy();
     expect(signInWithOtp).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Sim, corrigir" }));
-    fireEvent.click(screen.getByRole("button", { name: "Enviar link de acesso" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     await waitFor(() => expect(signInWithOtp).toHaveBeenCalled());
     expect(signInWithOtp.mock.calls[0][0].email).toBe("fausto@gmail.com");
   });

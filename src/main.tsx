@@ -6,6 +6,7 @@ import { AuthProvider } from "@/lib/auth";
 import { RequireAuth } from "@/components/RequireAuth";
 import Home from "@/pages/Home";
 import Entrar from "@/pages/Entrar";
+import Confirmar from "@/pages/Confirmar";
 import BoasVindas from "@/pages/BoasVindas";
 import Painel from "@/pages/Painel";
 import GuardiaoPage from "@/pages/Guardiao";
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/entrar", element: <Entrar /> },
+      { path: "/confirmar", element: <Confirmar /> },
       { path: "/acao", element: <Acao /> },
       { path: "/entrega", element: <Entrega /> },
       { path: "/termos", element: <ComingSoon title="Termos de Uso" /> },

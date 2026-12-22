@@ -161,3 +161,12 @@ export function suggestEmailFix(value: string): string | null {
 export function sameEmail(a: string, b: string): boolean {
   return a.trim().toLowerCase() === b.trim().toLowerCase();
 }
+
+/** Campo de e-mail sem maiúscula automática nem corretor no teclado do celular. */
+export const emailInputProps = {
+  type: "email",
+  inputMode: "email",
+  autoCapitalize: "none",
+  autoCorrect: "off",
+  spellCheck: false,
+} as const;

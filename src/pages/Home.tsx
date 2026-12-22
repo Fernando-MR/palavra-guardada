@@ -18,15 +18,31 @@ const steps = [
 const faq = [
   {
     q: "Quando a mensagem é entregue?",
-    a: "Depois que o falecimento é confirmado por duas vias e validado, e de um prazo de segurança.",
+    a: "Só depois que o falecimento é confirmado por duas vias (o Guardião e a certidão de óbito) e passa o prazo de segurança de 7 dias. Veja as duas perguntas abaixo.",
+  },
+  {
+    q: "O que são as \"duas vias\" de confirmação?",
+    a: "Nada é entregue com uma confirmação só. A primeira via é o seu Guardião: se você deixar de dar sinal, perguntamos a ele, e ele precisa responder que você faleceu. A segunda via é a certidão de óbito, que pedimos a ele e conferimos antes de seguir. Sem as duas, nada acontece.",
+  },
+  {
+    q: "O que é o prazo de segurança?",
+    a: "Depois que a certidão é conferida, esperamos mais 7 dias antes de entregar. Nesse tempo, você e o seu Guardião recebem um e-mail com o botão \"Estou vivo\". Se você tocar nele ou entrar no site, o processo é cancelado e nada é entregue.",
+  },
+  {
+    q: "Como vocês sabem que eu deixei de dar sinal?",
+    a: "Você escolhe de quanto em quanto tempo quer ser lembrado: 3, 6 ou 12 meses. Nessa data, mandamos um e-mail \"Está tudo bem?\". Sem resposta, lembramos de novo 7 e 14 dias depois. Só 21 dias depois do primeiro e-mail escrevemos ao Guardião, e repetimos a cada 14 dias, até 3 vezes. Entrar no site já conta como sinal de vida.",
   },
   {
     q: "E se eu estiver vivo e não responder?",
-    a: "Nada é entregue só por falta de resposta. Procuramos você e seu Guardião antes de qualquer passo.",
+    a: "Nada é entregue só por falta de resposta. Procuramos você e seu Guardião antes de qualquer passo, e se ninguém responder o caso fica parado para revisão.",
   },
   {
     q: "Quem é o Guardião?",
     a: "A pessoa de confiança que você escolhe para confirmar o falecimento, como seu cônjuge. Ele nunca lê suas mensagens.",
+  },
+  {
+    q: "O que acontece com a mensagem depois de entregue?",
+    a: "Cada pessoa recebe um link só dela, que vale por 90 dias. Depois disso, a mensagem é apagada.",
   },
   {
     q: "É seguro?",
@@ -54,10 +70,10 @@ function HeroLogo() {
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="mx-auto flex w-full max-w-[1100px] items-center justify-between px-5 py-4">
+      <header className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
         <Logo />
-        <Link to="/entrar" className="text-sm font-semibold underline-offset-4 hover:underline">
-          Entrar
+        <Link to="/entrar" className="shrink-0 text-sm font-semibold underline-offset-4 hover:underline">
+          Entrar ou criar conta
         </Link>
       </header>
 

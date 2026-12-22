@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center no-underline" aria-label="Palavra Guardada, página inicial">
-      <img src="/logo.png" alt="Palavra Guardada" width={160} height={56} className="h-16 w-auto sm:h-20" />
+      <img src="/logo.png" alt="Palavra Guardada" width={160} height={56} className="h-12 w-auto max-w-full sm:h-20" />
     </Link>
   );
 }
@@ -30,9 +30,10 @@ export function CvvNote({ short = false }: { short?: boolean }) {
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-borda">
-      <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-8 sm:px-5 sm:flex-row sm:items-center sm:justify-between">
         <CvvNote />
-        <nav className="flex gap-5 text-sm">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="mailto:contato@palavraguardada.app.br" className="underline">Contato</a>
           <Link to="/termos" className="underline">Termos de Uso</Link>
           <Link to="/privacidade" className="underline">Política de Privacidade</Link>
         </nav>
@@ -47,10 +48,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-borda">
-        <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-4 px-5 py-4">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-5 sm:py-4">
           <Logo />
           {session && (
-            <nav className="flex items-center gap-4 text-sm font-semibold">
+            <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
               <Link to="/painel" className="hover:underline">Painel</Link>
               <Link to="/configuracoes" className="hover:underline">Configurações</Link>
               <button
@@ -66,7 +67,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           )}
         </div>
       </header>
-      <main className="mx-auto w-full max-w-[760px] flex-1 px-5 py-8">{children}</main>
+      <main className="mx-auto w-full min-w-0 max-w-[760px] flex-1 px-4 py-6 break-words sm:px-5 sm:py-8">{children}</main>
       <Footer />
     </div>
   );
